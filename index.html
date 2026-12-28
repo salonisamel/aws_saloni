@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AWS Deployment Project</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            text-align: center;
+            padding: 50px 15px;
+        }
+
+        .container {
+            background: white;
+            max-width: 550px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AWS Deployment Project</h1>
+
+        <h3>Flask Backend + Express Frontend</h3>
+
+        <p>Welcome to my DevOps Assignment!</p>
+
+        <button onclick="getData()">
+            Connect to Backend
+        </button>
+
+        <div id="result">
+            Click the button to test the Flask backend.
+        </div>
+
+    </div>
+
+    <script>
+        async function getData() {
+
+            const result = document.getElementById("result");
+
+            result.innerText = "Connecting...";
+
+            try {
+                const response = await fetch("/api");
+
+                if (!response.ok) {
+                    throw new Error("Backend request failed");
+                }
+
+                const data = await response.json();
+
+                result.innerText = JSON.stringify(data, null, 2);
+
+            } catch (error) {
+                result.innerText = "Backend connection failed!";
+            }
+        }
+    </script>
+
+</body>
+</html>
